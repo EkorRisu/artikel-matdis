@@ -11,6 +11,21 @@ const members = [
     { name: "Faisal Abdul Aziz", role: "Penyusun materi" },
 ];
 
+import Image from "next/image";
+
+const institutions = [
+    {
+        name: 'Universitas Pembangunan Nasional "Veteran" Yogyakarta',
+        href: "https://www.upnyk.ac.id/",
+        logo: "/logo_upn.png",
+    },
+    {
+        name: 'Fakultas Teknik Industri UPN "Veteran" Yogyakarta',
+        href: "https://www.upnyk.ac.id/page/fakultas-teknik-industri",
+        logo: "/fti.png",
+    },
+];
+
 export default function AboutPage() {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
@@ -81,6 +96,8 @@ export default function AboutPage() {
                     </div>
                 </section>
 
+
+
                 <section aria-labelledby="members-title">
                     <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                         <div>
@@ -96,6 +113,42 @@ export default function AboutPage() {
                                 <span className="font-mono text-xs text-[#e48b42]">0{index + 1}</span>
                                 <h3 className="text-lg font-bold tracking-tight sm:text-xl">{member.name}</h3>
                             </article>
+                        ))}
+                    </div>
+                </section>
+
+
+
+
+                <section aria-labelledby="institutions-title" className="mb-12 border-b border-[#202421]/15 pb-10">
+                    <div className="mb-6">
+                        <h2 id="institutions-title" className="text-2xl font-bold tracking-tight sm:text-3xl">Institusi</h2>
+                    </div>
+
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        {institutions.map((institution) => (
+                            <a
+                                key={institution.name}
+                                href={institution.href}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="group rounded-xl border border-[#202421]/12 bg-[#f3f4f0] p-5 transition-colors hover:border-[#202421]/30 hover:bg-[#d9f36a]"
+                            >
+                                <div className="mb-5 grid aspect-[2/1] place-items-center rounded-lg border border-dashed border-[#202421]/20 bg-white/50">
+                                    <Image
+                                        src={institution.logo}
+                                        alt={`Logo ${institution.name}`}
+                                        width={160}
+                                        height={80}
+                                        className="h-auto max-h-20 w-auto max-w-full object-contain"
+                                    />
+                                </div>
+                                <div className="flex items-center justify-between gap-4">
+                                    <h3 className="font-bold tracking-tight">{institution.name}</h3>
+                                    <span aria-hidden="true" className="text-lg transition-transform group-hover:translate-x-1">↗</span>
+                                </div>
+                                <p className="mt-2 text-xs text-[#202421]/55">Kunjungi situs</p>
+                            </a>
                         ))}
                     </div>
                 </section>
